@@ -1,0 +1,1762 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Git, for Designers — A Field Guide</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --paper: #f2ede4;
+                --paper-2: #e8e1d3;
+                --ink: #1c1a17;
+                --ink-soft: #4a453e;
+                --ink-mute: #8a8278;
+                --rule: #c9c0ae;
+                --accent: #b23a20;
+                --accent-soft: #d9a693;
+                --green: #2e5d3a;
+                --blue: #2a4a7f;
+                --code-bg: #1c1a17;
+                --code-fg: #f2ede4;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                background: var(--paper);
+                color: var(--ink);
+                font-family: "Inter", sans-serif;
+                font-weight: 400;
+                font-size: 17px;
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+                background-image: radial-gradient(
+                    circle at 1px 1px,
+                    rgba(28, 26, 23, 0.05) 1px,
+                    transparent 0
+                );
+                background-size: 24px 24px;
+            }
+
+            .container {
+                max-width: 880px;
+                margin: 0 auto;
+                padding: 80px 32px 120px;
+            }
+
+            /* ----- Header ----- */
+            .header {
+                border-bottom: 1px solid var(--rule);
+                padding-bottom: 60px;
+                margin-bottom: 80px;
+                position: relative;
+            }
+
+            .header__kicker {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 32px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .header__kicker::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--rule);
+            }
+
+            .header__title {
+                font-family: "Fraunces", serif;
+                font-weight: 300;
+                font-size: clamp(48px, 8vw, 96px);
+                line-height: 0.95;
+                letter-spacing: -0.03em;
+                margin-bottom: 24px;
+            }
+
+            .header__title em {
+                font-style: italic;
+                color: var(--accent);
+                font-weight: 400;
+            }
+
+            .header__deck {
+                font-family: "Fraunces", serif;
+                font-style: italic;
+                font-weight: 300;
+                font-size: 22px;
+                line-height: 1.4;
+                color: var(--ink-soft);
+                max-width: 580px;
+                margin-bottom: 40px;
+            }
+
+            .header__meta {
+                display: flex;
+                gap: 32px;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                color: var(--ink-mute);
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+            }
+
+            /* ----- Section ----- */
+            .section {
+                margin-bottom: 80px;
+            }
+
+            .section__number {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                letter-spacing: 0.18em;
+                color: var(--accent);
+                margin-bottom: 16px;
+            }
+
+            .section__title {
+                font-family: "Fraunces", serif;
+                font-weight: 400;
+                font-size: 40px;
+                line-height: 1.1;
+                letter-spacing: -0.02em;
+                margin-bottom: 32px;
+                max-width: 720px;
+            }
+
+            .section__title em {
+                font-style: italic;
+                color: var(--accent);
+            }
+
+            .section p {
+                margin-bottom: 18px;
+                max-width: 680px;
+            }
+
+            .section p + p {
+                margin-top: 0;
+            }
+
+            .lead {
+                font-family: "Fraunces", serif;
+                font-size: 22px;
+                line-height: 1.5;
+                font-weight: 300;
+                color: var(--ink-soft);
+                margin-bottom: 32px !important;
+            }
+
+            /* ----- Concept Cards ----- */
+            .concepts {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1px;
+                background: var(--rule);
+                border: 1px solid var(--rule);
+                margin: 40px 0;
+            }
+
+            .concept {
+                background: var(--paper);
+                padding: 32px;
+            }
+
+            .concept__num {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                letter-spacing: 0.15em;
+                color: var(--accent);
+                margin-bottom: 12px;
+            }
+
+            .concept__term {
+                font-family: "Fraunces", serif;
+                font-size: 28px;
+                font-weight: 400;
+                margin-bottom: 8px;
+                letter-spacing: -0.01em;
+            }
+
+            .concept__analog {
+                font-family: "Fraunces", serif;
+                font-style: italic;
+                font-size: 15px;
+                color: var(--accent);
+                margin-bottom: 12px;
+            }
+
+            .concept__desc {
+                font-size: 15px;
+                line-height: 1.55;
+                color: var(--ink-soft);
+            }
+
+            @media (max-width: 640px) {
+                .concepts {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ----- Code blocks ----- */
+            .terminal {
+                background: var(--code-bg);
+                color: var(--code-fg);
+                font-family: "JetBrains Mono", monospace;
+                font-size: 14px;
+                padding: 24px 28px;
+                margin: 24px 0 32px;
+                line-height: 1.7;
+                position: relative;
+                border-radius: 4px;
+            }
+
+            .terminal::before {
+                content: "";
+                position: absolute;
+                top: 12px;
+                left: 14px;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: #ff5f57;
+                box-shadow:
+                    16px 0 0 #ffbd2e,
+                    32px 0 0 #28c941;
+            }
+
+            .terminal__body {
+                padding-top: 20px;
+            }
+
+            .terminal__prompt {
+                color: var(--accent-soft);
+            }
+            .terminal__cmd {
+                color: var(--code-fg);
+            }
+            .terminal__comment {
+                color: var(--ink-mute);
+                font-style: italic;
+            }
+            .terminal__out {
+                color: #9ca3a8;
+                padding-left: 12px;
+            }
+
+            code.inline {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 0.88em;
+                background: var(--paper-2);
+                padding: 2px 7px;
+                border-radius: 3px;
+                color: var(--accent);
+            }
+
+            /* ----- Diagram containers ----- */
+            .diagram {
+                margin: 40px -16px;
+                padding: 32px 16px;
+                background: var(--paper-2);
+                border-radius: 4px;
+                overflow-x: auto;
+            }
+
+            .diagram__caption {
+                font-family: "Fraunces", serif;
+                font-style: italic;
+                font-size: 14px;
+                color: var(--ink-mute);
+                text-align: center;
+                margin-top: 20px;
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .diagram svg {
+                display: block;
+                margin: 0 auto;
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* ----- Callout ----- */
+            .callout {
+                border-left: 3px solid var(--accent);
+                padding: 4px 0 4px 24px;
+                margin: 32px 0;
+                background: transparent;
+            }
+
+            .callout__label {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--accent);
+                margin-bottom: 8px;
+            }
+
+            .callout p {
+                font-family: "Fraunces", serif;
+                font-size: 18px;
+                font-style: italic;
+                line-height: 1.5;
+                color: var(--ink-soft);
+                margin-bottom: 0;
+            }
+
+            /* ----- Workflow steps ----- */
+            .steps {
+                counter-reset: step;
+                margin: 32px 0;
+            }
+
+            .step {
+                display: grid;
+                grid-template-columns: 60px 1fr;
+                gap: 24px;
+                padding: 24px 0;
+                border-top: 1px solid var(--rule);
+                align-items: start;
+            }
+
+            .step:last-child {
+                border-bottom: 1px solid var(--rule);
+            }
+
+            .step__num {
+                font-family: "Fraunces", serif;
+                font-size: 40px;
+                font-weight: 300;
+                color: var(--accent);
+                line-height: 1;
+            }
+
+            .step__title {
+                font-family: "Fraunces", serif;
+                font-size: 22px;
+                font-weight: 400;
+                margin-bottom: 8px;
+                letter-spacing: -0.01em;
+            }
+
+            .step__desc {
+                font-size: 15px;
+                color: var(--ink-soft);
+                margin-bottom: 12px;
+            }
+
+            /* ----- Cheatsheet ----- */
+            .cheatsheet {
+                background: var(--ink);
+                color: var(--paper);
+                padding: 48px 40px;
+                margin: 60px 0;
+                border-radius: 4px;
+            }
+
+            .cheatsheet h2 {
+                font-family: "Fraunces", serif;
+                font-weight: 300;
+                font-size: 36px;
+                margin-bottom: 8px;
+                color: var(--paper);
+            }
+
+            .cheatsheet__sub {
+                font-family: "Fraunces", serif;
+                font-style: italic;
+                color: var(--accent-soft);
+                margin-bottom: 40px;
+                font-size: 16px;
+            }
+
+            .cheatsheet__group {
+                margin-bottom: 32px;
+            }
+
+            .cheatsheet__group h3 {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 11px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                color: var(--accent-soft);
+                margin-bottom: 16px;
+                padding-bottom: 8px;
+                border-bottom: 1px solid rgba(242, 237, 228, 0.15);
+            }
+
+            .cheat-row {
+                display: grid;
+                grid-template-columns: minmax(220px, 1fr) 1.2fr;
+                gap: 24px;
+                padding: 10px 0;
+                align-items: baseline;
+                border-bottom: 1px dashed rgba(242, 237, 228, 0.1);
+            }
+
+            .cheat-row:last-child {
+                border-bottom: none;
+            }
+
+            .cheat-cmd {
+                font-family: "JetBrains Mono", monospace;
+                font-size: 13px;
+                color: var(--accent-soft);
+            }
+
+            .cheat-desc {
+                font-size: 14px;
+                color: rgba(242, 237, 228, 0.8);
+                line-height: 1.5;
+            }
+
+            @media (max-width: 640px) {
+                .cheat-row {
+                    grid-template-columns: 1fr;
+                    gap: 4px;
+                }
+                .container {
+                    padding: 48px 20px 80px;
+                }
+                .section__title {
+                    font-size: 32px;
+                }
+                .cheatsheet {
+                    padding: 32px 24px;
+                    margin-left: -20px;
+                    margin-right: -20px;
+                    border-radius: 0;
+                }
+            }
+
+            /* ----- Footer ----- */
+            .footer {
+                border-top: 1px solid var(--rule);
+                padding-top: 40px;
+                margin-top: 80px;
+                font-family: "JetBrains Mono", monospace;
+                font-size: 12px;
+                color: var(--ink-mute);
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- ============ HEADER ============ -->
+            <header class="header">
+                <div class="header__kicker">A Field Guide № 001</div>
+                <h1 class="header__title">Git, <em>for designers</em>.</h1>
+                <p class="header__deck">
+                    A working mental model of version control — without the
+                    jargon, without the gatekeeping, and with diagrams that
+                    actually explain what's going on.
+                </p>
+                <div class="header__meta">
+                    <span>Reading time · 15 min</span>
+                    <span>Level · Beginner</span>
+                </div>
+            </header>
+
+            <!-- ============ 1. MENTAL MODEL ============ -->
+            <section class="section">
+                <div class="section__number">§ 01 — The mental model</div>
+                <h2 class="section__title">
+                    Imagine <em>infinite undo</em>, but for entire projects.
+                </h2>
+
+                <p class="lead">
+                    Think of Figma's version history. Every time you hit save, a
+                    snapshot is preserved. You can scrub back to any moment,
+                    branch off into an alternative, and merge ideas together.
+                    Git is the same idea — applied to folders of files instead
+                    of one document.
+                </p>
+
+                <p>
+                    Where Figma quietly handles versioning for you, Git is
+                    explicit. You decide what to save, when to save it, and what
+                    to call each save. That sounds like more work, but it's also
+                    why teams of hundreds of engineers can edit the same
+                    codebase without overwriting each other.
+                </p>
+
+                <p>
+                    The catch: Git was designed by Linux developers in 2005. Its
+                    vocabulary is borrowed from trees, plumbing, and Unix
+                    terminals. Once you map those words onto things you already
+                    know, it stops being intimidating.
+                </p>
+
+                <div class="callout">
+                    <div class="callout__label">Translation</div>
+                    <p>
+                        Git is to a project folder what Figma's version history
+                        is to a file — only you press save manually, and every
+                        save has a name.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============ 2. FOUR CONCEPTS ============ -->
+            <section class="section">
+                <div class="section__number">
+                    § 02 — Four words that unlock everything
+                </div>
+                <h2 class="section__title">
+                    The whole system rests on <em>four ideas.</em>
+                </h2>
+
+                <p>
+                    Almost every Git command is just a verb acting on one of
+                    these four nouns. Learn them once and the rest of the
+                    vocabulary stops feeling random.
+                </p>
+
+                <div class="concepts">
+                    <div class="concept">
+                        <div class="concept__num">N° 01</div>
+                        <div class="concept__term">Repository</div>
+                        <div class="concept__analog">≈ a Figma file</div>
+                        <p class="concept__desc">
+                            The project itself. A folder of files plus the
+                            entire history of changes that happened inside it.
+                            Often shortened to "repo."
+                        </p>
+                    </div>
+                    <div class="concept">
+                        <div class="concept__num">N° 02</div>
+                        <div class="concept__term">Commit</div>
+                        <div class="concept__analog">≈ a named save point</div>
+                        <p class="concept__desc">
+                            A snapshot of your project at one moment, with a
+                            short message explaining what changed. Every commit
+                            can be revisited or undone.
+                        </p>
+                    </div>
+                    <div class="concept">
+                        <div class="concept__num">N° 03</div>
+                        <div class="concept__term">Branch</div>
+                        <div class="concept__analog">≈ a duplicate frame</div>
+                        <p class="concept__desc">
+                            A parallel line of commits. You branch off the main
+                            timeline to try something, then merge it back when
+                            it's ready — or discard it.
+                        </p>
+                    </div>
+                    <div class="concept">
+                        <div class="concept__num">N° 04</div>
+                        <div class="concept__term">Remote</div>
+                        <div class="concept__analog">≈ the cloud copy</div>
+                        <p class="concept__desc">
+                            A copy of your repository that lives on a server —
+                            usually GitHub. You push your work up to share it;
+                            you pull others' work down.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 3. ANATOMY OF A COMMIT ============ -->
+            <section class="section">
+                <div class="section__number">§ 03 — Anatomy of a commit</div>
+                <h2 class="section__title">
+                    A commit is just <em>a labelled snapshot.</em>
+                </h2>
+
+                <p>
+                    When you "make a commit," you're telling Git:
+                    <em
+                        >"Remember the project in exactly this state, and call
+                        it this."</em
+                    >
+                    Each commit gets a unique ID, a message, an author, and a
+                    timestamp. They line up in chronological order on a branch.
+                </p>
+
+                <div class="diagram">
+                    <svg
+                        viewBox="0 0 720 200"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <!-- timeline -->
+                        <line
+                            x1="60"
+                            y1="100"
+                            x2="660"
+                            y2="100"
+                            stroke="#1C1A17"
+                            stroke-width="1.5"
+                        />
+
+                        <!-- commits -->
+                        <g>
+                            <circle
+                                cx="120"
+                                cy="100"
+                                r="16"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                            <text
+                                x="120"
+                                y="105"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#1C1A17"
+                            >
+                                a3f
+                            </text>
+                            <text
+                                x="120"
+                                y="50"
+                                text-anchor="middle"
+                                font-family="Fraunces"
+                                font-style="italic"
+                                font-size="13"
+                                fill="#4A453E"
+                            >
+                                initial setup
+                            </text>
+                            <text
+                                x="120"
+                                y="150"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#8A8278"
+                            >
+                                Mon 10:14
+                            </text>
+                        </g>
+
+                        <g>
+                            <circle
+                                cx="240"
+                                cy="100"
+                                r="16"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                            <text
+                                x="240"
+                                y="105"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#1C1A17"
+                            >
+                                b8d
+                            </text>
+                            <text
+                                x="240"
+                                y="50"
+                                text-anchor="middle"
+                                font-family="Fraunces"
+                                font-style="italic"
+                                font-size="13"
+                                fill="#4A453E"
+                            >
+                                add header
+                            </text>
+                            <text
+                                x="240"
+                                y="150"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#8A8278"
+                            >
+                                Tue 09:02
+                            </text>
+                        </g>
+
+                        <g>
+                            <circle
+                                cx="360"
+                                cy="100"
+                                r="16"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                            <text
+                                x="360"
+                                y="105"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#1C1A17"
+                            >
+                                c2e
+                            </text>
+                            <text
+                                x="360"
+                                y="50"
+                                text-anchor="middle"
+                                font-family="Fraunces"
+                                font-style="italic"
+                                font-size="13"
+                                fill="#4A453E"
+                            >
+                                fix nav spacing
+                            </text>
+                            <text
+                                x="360"
+                                y="150"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#8A8278"
+                            >
+                                Tue 14:30
+                            </text>
+                        </g>
+
+                        <g>
+                            <circle
+                                cx="480"
+                                cy="100"
+                                r="16"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                            <text
+                                x="480"
+                                y="105"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#1C1A17"
+                            >
+                                d7a
+                            </text>
+                            <text
+                                x="480"
+                                y="50"
+                                text-anchor="middle"
+                                font-family="Fraunces"
+                                font-style="italic"
+                                font-size="13"
+                                fill="#4A453E"
+                            >
+                                update colors
+                            </text>
+                            <text
+                                x="480"
+                                y="150"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#8A8278"
+                            >
+                                Wed 11:45
+                            </text>
+                        </g>
+
+                        <g>
+                            <circle
+                                cx="600"
+                                cy="100"
+                                r="18"
+                                fill="#B23A20"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                            <text
+                                x="600"
+                                y="105"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#F2EDE4"
+                                font-weight="600"
+                            >
+                                e9f
+                            </text>
+                            <text
+                                x="600"
+                                y="50"
+                                text-anchor="middle"
+                                font-family="Fraunces"
+                                font-style="italic"
+                                font-size="13"
+                                fill="#B23A20"
+                                font-weight="500"
+                            >
+                                add footer
+                            </text>
+                            <text
+                                x="600"
+                                y="150"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono"
+                                font-size="10"
+                                fill="#B23A20"
+                            >
+                                Wed 16:20 · HEAD
+                            </text>
+                        </g>
+                    </svg>
+                    <p class="diagram__caption">
+                        Five commits on a branch. The newest one (red) is where
+                        you currently are — Git calls this position HEAD.
+                    </p>
+                </div>
+
+                <p>
+                    A good commit message is short, present-tense, and explains
+                    the <em>intent</em>, not the mechanics. "Fix nav spacing on
+                    mobile" is far more useful six months later than "updated
+                    css."
+                </p>
+
+                <div class="callout">
+                    <div class="callout__label">A small ritual</div>
+                    <p>
+                        Commit early, commit often, commit small. A commit isn't
+                        a finished piece of work — it's a save point. Treat it
+                        the way you treat layers in Figma: many, named,
+                        organized.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ============ 4. BRANCHING ============ -->
+            <section class="section">
+                <div class="section__number">
+                    § 04 — Branching, the killer feature
+                </div>
+                <h2 class="section__title">
+                    Branches are <em>parallel realities</em> for your project.
+                </h2>
+
+                <p>
+                    Imagine duplicating a Figma frame to try a different
+                    direction, knowing you can always come back to the original.
+                    That's a branch. The original line is conventionally called
+                    <code class="inline">main</code> (older repos may call it
+                    <code class="inline">master</code>). Anything you do on a
+                    branch is invisible to
+                    <code class="inline">main</code> until you decide to merge
+                    it in.
+                </p>
+
+                <div class="diagram">
+                    <svg
+                        viewBox="0 0 720 280"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <!-- main branch (horizontal) -->
+                        <line
+                            x1="60"
+                            y1="140"
+                            x2="660"
+                            y2="140"
+                            stroke="#1C1A17"
+                            stroke-width="1.5"
+                        />
+
+                        <!-- feature branch curve -->
+                        <path
+                            d="M 240 140 Q 270 80, 320 80 L 480 80 Q 530 80, 560 140"
+                            fill="none"
+                            stroke="#B23A20"
+                            stroke-width="1.5"
+                        />
+
+                        <!-- main commits -->
+                        <g>
+                            <circle
+                                cx="120"
+                                cy="140"
+                                r="14"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                        </g>
+                        <g>
+                            <circle
+                                cx="240"
+                                cy="140"
+                                r="14"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                        </g>
+                        <g>
+                            <circle
+                                cx="560"
+                                cy="140"
+                                r="16"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                            <text
+                                x="560"
+                                y="180"
+                                text-anchor="middle"
+                                font-family="Fraunces"
+                                font-style="italic"
+                                font-size="13"
+                                fill="#4A453E"
+                            >
+                                merge
+                            </text>
+                        </g>
+                        <g>
+                            <circle
+                                cx="640"
+                                cy="140"
+                                r="14"
+                                fill="#F2EDE4"
+                                stroke="#1C1A17"
+                                stroke-width="1.5"
+                            />
+                        </g>
+
+                        <!-- feature branch commits -->
+                        <g>
+                            <circle
+                                cx="360"
+                                cy="80"
+                                r="14"
+                                fill="#FBE8E0"
+                                stroke="#B23A20"
+                                stroke-width="1.5"
+                            />
+                        </g>
+                        <g>
+                            <circle
+                                cx="440"
+                                cy="80"
+                                r="14"
+                                fill="#FBE8E0"
+                                stroke="#B23A20"
+                                stroke-width="1.5"
+                            />
+                        </g>
+
+                        <!-- labels -->
+                        <text
+                            x="60"
+                            y="240"
+                            font-family="JetBrains Mono"
+                            font-size="11"
+                            fill="#1C1A17"
+                            letter-spacing="1"
+                        >
+                            main
+                        </text>
+                        <rect
+                            x="56"
+                            y="225"
+                            width="40"
+                            height="2"
+                            fill="#1C1A17"
+                        />
+
+                        <text
+                            x="120"
+                            y="240"
+                            font-family="JetBrains Mono"
+                            font-size="11"
+                            fill="#B23A20"
+                            letter-spacing="1"
+                        >
+                            feature/new-pricing
+                        </text>
+                        <rect
+                            x="116"
+                            y="225"
+                            width="40"
+                            height="2"
+                            fill="#B23A20"
+                        />
+
+                        <!-- annotations -->
+                        <text
+                            x="270"
+                            y="50"
+                            font-family="Fraunces"
+                            font-style="italic"
+                            font-size="12"
+                            fill="#8A8278"
+                        >
+                            branch off ↗
+                        </text>
+                        <text
+                            x="530"
+                            y="50"
+                            font-family="Fraunces"
+                            font-style="italic"
+                            font-size="12"
+                            fill="#8A8278"
+                        >
+                            ↘ merge back
+                        </text>
+                    </svg>
+                    <p class="diagram__caption">
+                        A typical flow: branch off main, make a couple of
+                        commits, merge it back when ready. main is never
+                        disturbed in the meantime.
+                    </p>
+                </div>
+
+                <p>
+                    This is the bedrock of how teams collaborate. Every new
+                    piece of work — a feature, a fix, an experiment — gets its
+                    own branch. Branches are cheap to create, easy to throw
+                    away, and let multiple people work in parallel without
+                    bumping into one another.
+                </p>
+
+                <p>Naming convention you'll see everywhere:</p>
+
+                <div class="terminal">
+                    <div class="terminal__body">
+                        <div>
+                            <span class="terminal__comment"
+                                ># feature work</span
+                            >
+                        </div>
+                        <div>
+                            <span class="terminal__cmd"
+                                >feature/onboarding-redesign</span
+                            >
+                        </div>
+                        <div>
+                            <span class="terminal__cmd">feat/dark-mode</span>
+                        </div>
+                        <div style="margin-top: 12px">
+                            <span class="terminal__comment"># fixes</span>
+                        </div>
+                        <div>
+                            <span class="terminal__cmd"
+                                >fix/login-button-alignment</span
+                            >
+                        </div>
+                        <div>
+                            <span class="terminal__cmd"
+                                >bugfix/safari-overflow</span
+                            >
+                        </div>
+                        <div style="margin-top: 12px">
+                            <span class="terminal__comment"
+                                ># quick experiments</span
+                            >
+                        </div>
+                        <div>
+                            <span class="terminal__cmd"
+                                >exp/new-color-system</span
+                            >
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 5. THE WORKFLOW ============ -->
+            <section class="section">
+                <div class="section__number">§ 05 — The everyday workflow</div>
+                <h2 class="section__title">
+                    The loop you'll run <em>a hundred times.</em>
+                </h2>
+
+                <p>
+                    Whether the project is yours or your team's, the same six
+                    steps repeat over and over. Internalize this cycle and
+                    you've internalized Git.
+                </p>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step__num">01</div>
+                        <div>
+                            <h3 class="step__title">Pull the latest</h3>
+                            <p class="step__desc">
+                                Before starting anything, grab whatever your
+                                teammates pushed since you last worked. Skipping
+                                this is the #1 cause of conflicts.
+                            </p>
+                            <code class="inline">git pull</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step__num">02</div>
+                        <div>
+                            <h3 class="step__title">Create a branch</h3>
+                            <p class="step__desc">
+                                Make a parallel reality for your work. Name it
+                                after what you're doing.
+                            </p>
+                            <code class="inline"
+                                >git checkout -b feature/new-pricing</code
+                            >
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step__num">03</div>
+                        <div>
+                            <h3 class="step__title">Edit files</h3>
+                            <p class="step__desc">
+                                Do the actual work — write, design, fix,
+                                refactor. Git is silently watching but doesn't
+                                save anything until you tell it to.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step__num">04</div>
+                        <div>
+                            <h3 class="step__title">Stage &amp; commit</h3>
+                            <p class="step__desc">
+                                Pick which changes belong in this snapshot
+                                (stage them), then commit with a message. You
+                                can do this many times on the same branch.
+                            </p>
+                            <code class="inline">git add .</code> &nbsp;
+                            <code class="inline"
+                                >git commit -m "Add pricing table"</code
+                            >
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step__num">05</div>
+                        <div>
+                            <h3 class="step__title">Push to the remote</h3>
+                            <p class="step__desc">
+                                Send your branch and its commits up to GitHub so
+                                others can see them and so they're safely backed
+                                up.
+                            </p>
+                            <code class="inline">git push</code>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step__num">06</div>
+                        <div>
+                            <h3 class="step__title">Open a pull request</h3>
+                            <p class="step__desc">
+                                On GitHub, request that your branch be merged
+                                into main. Teammates review, comment, approve.
+                                Then it merges and your work joins the main
+                                timeline.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <p>
+                    That's it. Step 3 is the only one that takes real time. The
+                    other five are muscle memory after a week.
+                </p>
+            </section>
+
+            <!-- ============ 6. STAGING ============ -->
+            <section class="section">
+                <div class="section__number">
+                    § 06 — The staging step, briefly
+                </div>
+                <h2 class="section__title">
+                    Why <em>git add</em> exists at all.
+                </h2>
+
+                <p>
+                    Designers often find staging confusing. Here's the cleanest
+                    way to think about it.
+                </p>
+
+                <p>
+                    Git has three "places" your files can live in: the
+                    <em>working directory</em> (your actual edits), the
+                    <em>staging area</em> (changes you've earmarked for the next
+                    commit), and the <em>repository</em> (committed history).
+                    Staging is the gap between making changes and saving them —
+                    it lets you pick and choose what goes into each commit.
+                </p>
+
+                <div class="diagram">
+                    <svg
+                        viewBox="0 0 720 200"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <!-- working dir -->
+                        <rect
+                            x="40"
+                            y="50"
+                            width="180"
+                            height="100"
+                            fill="#F2EDE4"
+                            stroke="#1C1A17"
+                            stroke-width="1.5"
+                            rx="2"
+                        />
+                        <text
+                            x="130"
+                            y="85"
+                            text-anchor="middle"
+                            font-family="Fraunces"
+                            font-size="16"
+                            fill="#1C1A17"
+                        >
+                            Working dir
+                        </text>
+                        <text
+                            x="130"
+                            y="110"
+                            text-anchor="middle"
+                            font-family="Fraunces"
+                            font-style="italic"
+                            font-size="12"
+                            fill="#8A8278"
+                        >
+                            your live edits
+                        </text>
+                        <text
+                            x="130"
+                            y="132"
+                            text-anchor="middle"
+                            font-family="JetBrains Mono"
+                            font-size="10"
+                            fill="#4A453E"
+                        >
+                            style.css, index.html
+                        </text>
+
+                        <!-- staging -->
+                        <rect
+                            x="270"
+                            y="50"
+                            width="180"
+                            height="100"
+                            fill="#FBE8E0"
+                            stroke="#B23A20"
+                            stroke-width="1.5"
+                            rx="2"
+                        />
+                        <text
+                            x="360"
+                            y="85"
+                            text-anchor="middle"
+                            font-family="Fraunces"
+                            font-size="16"
+                            fill="#1C1A17"
+                        >
+                            Staging
+                        </text>
+                        <text
+                            x="360"
+                            y="110"
+                            text-anchor="middle"
+                            font-family="Fraunces"
+                            font-style="italic"
+                            font-size="12"
+                            fill="#8A8278"
+                        >
+                            queued for save
+                        </text>
+                        <text
+                            x="360"
+                            y="132"
+                            text-anchor="middle"
+                            font-family="JetBrains Mono"
+                            font-size="10"
+                            fill="#B23A20"
+                        >
+                            git add
+                        </text>
+
+                        <!-- repo -->
+                        <rect
+                            x="500"
+                            y="50"
+                            width="180"
+                            height="100"
+                            fill="#1C1A17"
+                            stroke="#1C1A17"
+                            stroke-width="1.5"
+                            rx="2"
+                        />
+                        <text
+                            x="590"
+                            y="85"
+                            text-anchor="middle"
+                            font-family="Fraunces"
+                            font-size="16"
+                            fill="#F2EDE4"
+                        >
+                            Repository
+                        </text>
+                        <text
+                            x="590"
+                            y="110"
+                            text-anchor="middle"
+                            font-family="Fraunces"
+                            font-style="italic"
+                            font-size="12"
+                            fill="#D9A693"
+                        >
+                            permanent history
+                        </text>
+                        <text
+                            x="590"
+                            y="132"
+                            text-anchor="middle"
+                            font-family="JetBrains Mono"
+                            font-size="10"
+                            fill="#D9A693"
+                        >
+                            git commit
+                        </text>
+
+                        <!-- arrows -->
+                        <path
+                            d="M 225 100 L 265 100"
+                            stroke="#1C1A17"
+                            stroke-width="1.5"
+                            marker-end="url(#arr)"
+                        />
+                        <path
+                            d="M 455 100 L 495 100"
+                            stroke="#1C1A17"
+                            stroke-width="1.5"
+                            marker-end="url(#arr)"
+                        />
+
+                        <defs>
+                            <marker
+                                id="arr"
+                                viewBox="0 0 10 10"
+                                refX="8"
+                                refY="5"
+                                markerWidth="6"
+                                markerHeight="6"
+                                orient="auto"
+                            >
+                                <path
+                                    d="M 0 0 L 10 5 L 0 10 z"
+                                    fill="#1C1A17"
+                                />
+                            </marker>
+                        </defs>
+                    </svg>
+                    <p class="diagram__caption">
+                        Changes flow left to right: edit → stage → commit.
+                        Staging lets you bundle related changes into one tidy
+                        commit.
+                    </p>
+                </div>
+
+                <p>
+                    In practice, most of the time you'll just type
+                    <code class="inline">git add .</code> to stage everything
+                    you've changed, then
+                    <code class="inline">git commit -m "..."</code>. Tools like
+                    GitHub Desktop, Sourcetree, and Tower hide the staging area
+                    behind checkboxes, which feels much more natural.
+                </p>
+            </section>
+
+            <!-- ============ 7. GITHUB ============ -->
+            <section class="section">
+                <div class="section__number">§ 07 — Git ≠ GitHub</div>
+                <h2 class="section__title">
+                    Git is the engine. GitHub is the <em>social network.</em>
+                </h2>
+
+                <p>
+                    Git itself is just a program that runs on your computer,
+                    tracking changes locally. GitHub is a website built on top
+                    of Git that hosts your repositories online and adds the
+                    collaboration layer — issues, code review, discussions,
+                    permissions. There are alternatives (GitLab, Bitbucket,
+                    Codeberg), but GitHub is the dominant one.
+                </p>
+
+                <p>Three GitHub concepts worth knowing on day one:</p>
+
+                <div class="concepts">
+                    <div class="concept">
+                        <div class="concept__num">N° 01</div>
+                        <div class="concept__term">Clone</div>
+                        <p class="concept__desc">
+                            Downloading a full copy of a repository — all its
+                            files plus all its history — onto your computer so
+                            you can work on it. You'll do this once per project.
+                        </p>
+                    </div>
+                    <div class="concept">
+                        <div class="concept__num">N° 02</div>
+                        <div class="concept__term">Pull request</div>
+                        <p class="concept__desc">
+                            A formal proposal: "Please merge my branch into
+                            yours." Teammates review the changes, leave
+                            comments, suggest edits, then approve. This is where
+                            most collaboration actually happens.
+                        </p>
+                    </div>
+                    <div class="concept">
+                        <div class="concept__num">N° 03</div>
+                        <div class="concept__term">Fork</div>
+                        <p class="concept__desc">
+                            Your own personal copy of someone else's repository.
+                            Used for contributing to projects you don't have
+                            write access to — you fork, edit on your fork, then
+                            open a pull request back to the original.
+                        </p>
+                    </div>
+                    <div class="concept">
+                        <div class="concept__num">N° 04</div>
+                        <div class="concept__term">Issues</div>
+                        <p class="concept__desc">
+                            A built-in tracker for bugs, tasks, and feature
+                            requests. Comparable to Linear or Jira tickets, but
+                            tied directly to the codebase.
+                        </p>
+                    </div>
+                </div>
+
+                <p>
+                    When you join a team, your first day looks roughly like
+                    this:
+                </p>
+
+                <div class="terminal">
+                    <div class="terminal__body">
+                        <div>
+                            <span class="terminal__prompt">~ $</span>
+                            <span class="terminal__cmd"
+                                >git clone
+                                https://github.com/your-team/the-product.git</span
+                            >
+                        </div>
+                        <div>
+                            <span class="terminal__out"
+                                >Cloning into 'the-product'...</span
+                            >
+                        </div>
+                        <div style="margin-top: 8px">
+                            <span class="terminal__prompt">~ $</span>
+                            <span class="terminal__cmd">cd the-product</span>
+                        </div>
+                        <div>
+                            <span class="terminal__prompt">the-product $</span>
+                            <span class="terminal__cmd"
+                                >git checkout -b feature/my-first-branch</span
+                            >
+                        </div>
+                        <div>
+                            <span class="terminal__out"
+                                >Switched to a new branch
+                                'feature/my-first-branch'</span
+                            >
+                        </div>
+                        <div style="margin-top: 8px">
+                            <span class="terminal__comment"
+                                ># ... edit files in your code editor ...</span
+                            >
+                        </div>
+                        <div style="margin-top: 8px">
+                            <span class="terminal__prompt">the-product $</span>
+                            <span class="terminal__cmd">git add .</span>
+                        </div>
+                        <div>
+                            <span class="terminal__prompt">the-product $</span>
+                            <span class="terminal__cmd"
+                                >git commit -m "Tweak hero spacing on
+                                mobile"</span
+                            >
+                        </div>
+                        <div>
+                            <span class="terminal__prompt">the-product $</span>
+                            <span class="terminal__cmd"
+                                >git push -u origin
+                                feature/my-first-branch</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <p>
+                    After that last push, GitHub will show a prompt: "Open a
+                    pull request." Click it, write a short description of what
+                    you changed and why, and you're done. Your teammates will
+                    see it, review it, and merge.
+                </p>
+            </section>
+
+            <!-- ============ 8. DESIGNER NOTES ============ -->
+            <section class="section">
+                <div class="section__number">
+                    § 08 — Notes specifically for designers
+                </div>
+                <h2 class="section__title">
+                    Three things to know that engineers
+                    <em>forget to mention.</em>
+                </h2>
+
+                <div class="callout">
+                    <div class="callout__label">N° 01 — On binary files</div>
+                    <p>
+                        Git was built for text. It can store images, fonts, and
+                        design files, but it can't "diff" them — it just stores
+                        each version whole. That means committing a 50MB .sketch
+                        file ten times bloats your repo by 500MB.
+                    </p>
+                </div>
+
+                <div class="callout">
+                    <div class="callout__label">N° 02 — On large files</div>
+                    <p>
+                        For anything heavy (mockups, videos, raw assets), teams
+                        use
+                        <code class="inline" style="color: var(--accent)"
+                            >Git LFS</code
+                        >
+                        — Large File Storage. It's an extension that stores the
+                        actual file on a separate server and keeps only a
+                        pointer in Git. Ask your team if you're working with
+                        design files in the repo.
+                    </p>
+                </div>
+
+                <div class="callout">
+                    <div class="callout__label">N° 03 — On .gitignore</div>
+                    <p>
+                        A file named
+                        <code class="inline" style="color: var(--accent)"
+                            >.gitignore</code
+                        >
+                        lists patterns Git should pretend don't exist —
+                        <code class="inline" style="color: var(--accent)"
+                            >.DS_Store</code
+                        >,
+                        <code class="inline" style="color: var(--accent)"
+                            >node_modules/</code
+                        >, exported PNGs, your scratch files. Most repos already
+                        have a sensible one; if files keep showing up as
+                        "changes" that you didn't make, add them here.
+                    </p>
+                </div>
+
+                <p style="margin-top: 32px">
+                    Finally: you do not need to use the terminal.
+                    <strong>GitHub Desktop</strong> (free, made by GitHub) gives
+                    you the full workflow with checkboxes and buttons.
+                    <strong>Tower</strong> and <strong>Fork</strong> are popular
+                    paid options. Most of the screenshots in your engineer's
+                    tutorials will be terminal-based, but that's a stylistic
+                    choice, not a requirement.
+                </p>
+            </section>
+
+            <!-- ============ CHEATSHEET ============ -->
+            <section class="cheatsheet">
+                <h2>The Cheatsheet</h2>
+                <p class="cheatsheet__sub">
+                    — the commands you'll actually run, in the order you'll need
+                    them.
+                </p>
+
+                <div class="cheatsheet__group">
+                    <h3>Getting started</h3>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git clone &lt;url&gt;</div>
+                        <div class="cheat-desc">
+                            Download a repository to your computer.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git status</div>
+                        <div class="cheat-desc">
+                            Show what's changed, what's staged, what branch
+                            you're on. Run this constantly.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet__group">
+                    <h3>Branching</h3>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">
+                            git checkout -b &lt;name&gt;
+                        </div>
+                        <div class="cheat-desc">
+                            Create a new branch and switch to it.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git checkout &lt;name&gt;</div>
+                        <div class="cheat-desc">
+                            Switch to an existing branch.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git branch</div>
+                        <div class="cheat-desc">
+                            List all your local branches. Star marks the current
+                            one.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet__group">
+                    <h3>Committing</h3>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git add .</div>
+                        <div class="cheat-desc">
+                            Stage every change in the current folder.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git add &lt;file&gt;</div>
+                        <div class="cheat-desc">
+                            Stage just one specific file.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git commit -m "message"</div>
+                        <div class="cheat-desc">
+                            Save staged changes as a commit with a label.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet__group">
+                    <h3>Syncing with the remote</h3>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git pull</div>
+                        <div class="cheat-desc">
+                            Grab the latest commits from the remote.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git push</div>
+                        <div class="cheat-desc">
+                            Send your local commits up to the remote.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">
+                            git push -u origin &lt;branch&gt;
+                        </div>
+                        <div class="cheat-desc">
+                            First push of a brand-new branch — links it to the
+                            remote.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cheatsheet__group">
+                    <h3>When things go sideways</h3>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git log --oneline</div>
+                        <div class="cheat-desc">
+                            See the history of commits, one per line.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git diff</div>
+                        <div class="cheat-desc">
+                            Show exactly what you've changed since the last
+                            commit.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git restore &lt;file&gt;</div>
+                        <div class="cheat-desc">
+                            Throw away your uncommitted changes to a file. Use
+                            with care.
+                        </div>
+                    </div>
+                    <div class="cheat-row">
+                        <div class="cheat-cmd">git stash</div>
+                        <div class="cheat-desc">
+                            Temporarily set aside your in-progress changes so
+                            you can switch branches.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ CLOSING ============ -->
+            <section class="section">
+                <div class="section__number">§ End — Where to go from here</div>
+                <h2 class="section__title">
+                    You already know <em>enough to start.</em>
+                </h2>
+
+                <p>
+                    The truth about Git is that 90% of daily use boils down to:
+                    pull, branch, edit, add, commit, push. The remaining 10% —
+                    rebases, cherry-picks, merge conflicts, reflog spelunking —
+                    you can learn the day you actually need them, and not a
+                    minute sooner.
+                </p>
+
+                <p>
+                    Start small. Open GitHub Desktop, clone a repo, make a tiny
+                    change, commit it. The first time you watch your edit appear
+                    on the team's main branch with your name on it is the moment
+                    it clicks.
+                </p>
+
+                <div class="callout">
+                    <div class="callout__label">
+                        If you remember nothing else
+                    </div>
+                    <p>
+                        Commit small and often. Branch for anything that isn't
+                        trivial. Pull before you start. Push when you stop. Ask
+                        for a review when in doubt.
+                    </p>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>A Field Guide № 001</span>
+                <span>Git &amp; GitHub for Designers</span>
+            </footer>
+        </div>
+    </body>
+</html>
